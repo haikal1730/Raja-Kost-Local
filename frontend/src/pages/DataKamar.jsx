@@ -4,7 +4,7 @@ import { Card, Badge, Button, Input, Select, Table, PageHeader, Label } from "..
 import { api } from "../api";
 
 const statusTone = { Terisi: "info", Kosong: "success", Dipesan: "warning", Perbaikan: "gray" };
-const emptyForm = { no: "", tipe: "Standar", lantai: "1", harga: "", status: "Kosong" };
+const emptyForm = { no: "", tipe: "Standar", lantai: "1", harga: "", status: "Kosong", gambar: "" };
 
 export default function DataKamarPage() {
   const [rows, setRows] = React.useState([]);
@@ -18,7 +18,7 @@ export default function DataKamarPage() {
   React.useEffect(() => { load(); }, []);
 
   const openAdd = () => { setForm(emptyForm); setEditing(null); setShowForm(true); };
-  const openEdit = (k) => { setForm({ no: k.no, tipe: k.tipe, lantai: k.lantai, harga: k.harga, status: k.status }); setEditing(k.id); setShowForm(true); };
+  const openEdit = (k) => { setForm({ no: k.no, tipe: k.tipe, lantai: k.lantai, harga: k.harga, status: k.status, gambar: k.gambar || "" }); setEditing(k.id); setShowForm(true); };
 
   const save = async (e) => {
     e.preventDefault();
@@ -57,6 +57,14 @@ export default function DataKamarPage() {
               <Select className="w-full" value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value })}>
                 <option>Kosong</option><option>Terisi</option><option>Dipesan</option><option>Perbaikan</option>
               </Select>
+            </div>
+            <div className="sm:col-span-2 lg:col-span-5">
+              <Label>URL Gambar Kamar</Label>
+              <Input
+                placeholder="https://contoh.com/foto-kamar.jpg"
+                value={form.gambar}
+                onChange={(e) => setForm({ ...form, gambar: e.target.value })}
+              />
             </div>
             <div className="sm:col-span-2 lg:col-span-5 flex justify-end gap-2 mt-2">
               <Button type="button" variant="outline" onClick={() => setShowForm(false)}>Batal</Button>

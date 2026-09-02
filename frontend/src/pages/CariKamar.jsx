@@ -6,7 +6,18 @@ import { api } from "../api";
 function RoomCard({ r, onPesan }) {
   return (
     <Card noPad className="overflow-hidden">
-      <div className="h-32 bg-gradient-to-br from-[#dce1ff] to-[#f2f3ff] flex items-center justify-center">
+      {r.gambar ? (
+        <img
+          src={r.gambar}
+          alt={`Kamar ${r.no}`}
+          className="h-32 w-full object-cover"
+          onError={(e) => { e.target.style.display = "none"; e.target.nextSibling.style.display = "flex"; }}
+        />
+      ) : null}
+      <div
+        className="h-32 bg-gradient-to-br from-[#dce1ff] to-[#f2f3ff] items-center justify-center"
+        style={{ display: r.gambar ? "none" : "flex" }}
+      >
         <Icon path={icons.bed} className="w-10 h-10 text-[#1e3a8a]/40" strokeWidth={1.3} />
       </div>
       <div className="p-4">
