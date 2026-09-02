@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+.env
+!.env.example
+
+# Keep database data out of git if you plan to version this project,
+# but it's fine to leave this commented out for local/demo use.
+# backend/data/db.json
