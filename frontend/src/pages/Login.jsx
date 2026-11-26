@@ -3,7 +3,7 @@ import { Icon, icons } from "../icons";
 import { cx, Input, Label, Button } from "../ui";
 import { api } from "../api";
 
-export default function LoginPage({ onLogin, onGoRegister }) {
+export default function LoginPage({ onLogin, onGoRegister, onGoForgotPassword }) {
   const [showPass, setShowPass] = React.useState(false);
   const [username, setUsername] = React.useState("");
   const [password, setPassword] = React.useState("");
@@ -61,6 +61,11 @@ export default function LoginPage({ onLogin, onGoRegister }) {
 
           {error && <p className="text-xs text-[#dc2626]">{error}</p>}
 
+          <div className="flex justify-end -mt-2">
+            <button type="button" onClick={onGoForgotPassword} className="text-sm text-[#00236f] font-semibold hover:underline">
+              Lupa Password?
+            </button>
+          </div>
           <Button type="submit" disabled={loading} className="w-full mt-1" icon={<Icon path={icons.arrowRight} className="w-3.5 h-3.5" />}>
             {loading ? "Memproses..." : "Masuk"}
           </Button>

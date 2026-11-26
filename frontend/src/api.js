@@ -18,6 +18,7 @@ export const api = {
   login: (username, password) =>
     request("/auth/login", { method: "POST", body: JSON.stringify({ username, password }) }),
   register: (body) => request("/auth/register", { method: "POST", body: JSON.stringify(body) }),
+  forgotPassword: (body) => request("/auth/forgot-password", { method: "POST", body: JSON.stringify(body) }),
 
   getKamar: () => request("/kamar"),
   createKamar: (body) => request("/kamar", { method: "POST", body: JSON.stringify(body) }),
